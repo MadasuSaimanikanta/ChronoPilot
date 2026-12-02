@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs and cache
+dist/
+.next/
+out/
+*.tsbuildinfo
+
+# Local databases and persistent AI memory
+mastra.db
+mastra.db-*
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor configurations
+.cursor/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
