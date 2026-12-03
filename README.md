@@ -1,7 +1,10 @@
-
 # ChronoPilot — Agentic AI Calendar Assistant
 
 > Your time. Intelligently managed.
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?logo=nextdotjs&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white) ![Mastra](https://img.shields.io/badge/AI-Mastra-555555) ![Groq](https://img.shields.io/badge/Inference-Groq-F55036) ![AWS](https://img.shields.io/badge/Deployment-AWS_EC2-FF9900)
+
+**[Live Application](https://chronopilot.duckdns.org)**
 
 ChronoPilot is a full-stack, agentic AI-powered calendar assistant that simplifies scheduling and calendar management through natural language conversations.
 
@@ -10,6 +13,76 @@ It enables users to schedule meetings, check availability, identify scheduling c
 Unlike traditional chatbots, ChronoPilot can perform real calendar operations using AI-powered tool execution while maintaining conversation history and persistent scheduling preferences.
 
 Developed by **Saimanikanta Madasu** as an independent, non-commercial developer portfolio project.
+
+---
+
+## Live Demo
+
+ChronoPilot is deployed on AWS EC2 and accessible over HTTPS.
+
+**[Launch ChronoPilot](https://chronopilot.duckdns.org/sign-in)**
+
+Google OAuth branding is verified and published. Sensitive-scope verification was submitted on December 3, 2026 and is currently under review. Users may encounter an unverified-app warning and OAuth user limits until approval.
+
+## Application Screenshots
+
+### Sign-in Page
+
+ChronoPilot's landing page introduces its AI-powered
+calendar management features and authentication interface.
+
+![ChronoPilot Sign-in](screenshots/1.sign-in-1.png)
+
+### Authentication Options
+
+Users can sign in using email-based authentication
+or Google social sign-in through Descope.
+
+![Authentication Options](screenshots/2.sign-in-2.png)
+
+### Dashboard
+
+The dashboard provides Google Calendar connection
+management, conversation history, suggested prompts,
+and a conversational AI interface.
+
+![Dashboard](screenshots/3.HomePage.png)
+
+### AI-Powered Meeting Scheduling
+
+The assistant collects the required meeting details,
+including date, time, duration, attendees, and
+Google Meet preferences.
+
+![Meeting Details](screenshots/4.meeting%20scheduling-1.png)
+
+The assistant processes the scheduling request and
+returns a meeting confirmation with the scheduled time,
+agenda, and Google Meet option.
+
+![Meeting Confirmation](screenshots/5.meeting%20scheduling-2.png)
+
+### Upcoming Meetings
+
+Users can retrieve upcoming Google Calendar events
+through natural language requests in a new conversation.
+
+![Upcoming Meetings](screenshots/6.NewChat.png)
+
+### Conversation Management
+
+Users can manage their conversation history and
+delete individual conversations from the sidebar.
+
+![Delete Conversation](screenshots/7.DeleteChat.png)
+
+### Account Deletion
+
+Users can request permanent account deletion, including
+conversation history, saved preferences, and the
+associated calendar connection.
+
+![Account Deletion](screenshots/8.Account%20Deletion.png)
 
 ---
 
@@ -101,6 +174,11 @@ Developed by **Saimanikanta Madasu** as an independent, non-commercial developer
 | Communication | REST APIs, Server-Sent Events |
 | Containerization | Docker, Docker Compose |
 | Version Control | Git, GitHub |
+| Cloud Hosting | AWS EC2, Ubuntu |
+| Reverse Proxy | Nginx |
+| Process Management | PM2 |
+| DNS | DuckDNS |
+| HTTPS | Let's Encrypt, Certbot |
 
 ---
 
@@ -134,6 +212,31 @@ flowchart TD
     A -->|Streamed Events| B
     B -->|Server-Sent Events| F
 ```
+
+---
+
+## Production Deployment Architecture
+
+The frontend and backend run on a single AWS EC2 instance. Nginx terminates HTTPS and routes application and API traffic to the corresponding local services. PostgreSQL runs in Docker, while LibSQL stores AI memory on the server filesystem.
+
+```mermaid
+flowchart TD
+    U[User Browser] -->|HTTPS| N[Nginx Reverse Proxy]
+    DNS[DuckDNS] -. DNS resolution .-> N
+    TLS[Let's Encrypt / Certbot] -. TLS certificate .-> N
+    subgraph EC2[AWS EC2 - Ubuntu]
+        N -->|Application requests| F[Next.js - PM2]
+        N -->|API requests and SSE| B[Express - PM2]
+        B --> PG[(PostgreSQL - Docker)]
+        B --> M[(LibSQL Memory)]
+    end
+    F <-->|Authentication| D[Descope]
+    B <-->|Session validation and OAuth tokens| D
+    B <-->|AI inference| G[Groq]
+    B <-->|Calendar operations| C[Google Calendar API]
+```
+
+Nginx proxies API requests and supports streamed AI responses with response buffering disabled for the API route. Application processes are managed using PM2.
 
 ---
 
@@ -260,6 +363,8 @@ https://www.googleapis.com/auth/calendar.freebusy
 
 These permissions support calendar event management and availability checking.
 
+Google OAuth branding is verified and published. Sensitive-scope verification remains pending following submission on December 3, 2026.
+
 ---
 
 ## Persistent AI Memory
@@ -330,7 +435,8 @@ ChronoPilot incorporates several security and privacy measures:
 - Persistent conversation and memory deletion
 - Dependency vulnerability auditing
 - Groq Zero Data Retention configuration
-- Public Privacy Policy and Terms of Service
+- HTTPS for the deployed application
+- Public [Privacy Policy](https://chronopilot.duckdns.org/privacy) and [Terms of Service](https://chronopilot.duckdns.org/terms)
 
 Sensitive credentials, local databases, conversation history, and generated build files are excluded from version control.
 
@@ -402,6 +508,7 @@ ChronoPilot/
 │   ├── package-lock.json
 │   └── tsconfig.json
 │
+├── screenshots/
 ├── docker-compose.yml
 ├── .gitignore
 └── README.md
@@ -587,7 +694,9 @@ The development of ChronoPilot includes the following enhancements:
 - Dependency vulnerability remediation
 - Privacy Policy and Terms of Service
 - Environment configuration documentation
-- Production deployment preparation
+- AWS EC2 deployment with Nginx, PM2 and Docker
+- Public HTTPS configuration with DuckDNS and Let's Encrypt
+- Google OAuth branding verification and sensitive-scope verification submission
 
 ---
 
@@ -600,13 +709,23 @@ ChronoPilot is an independently maintained, non-commercial portfolio project.
 - Google Calendar access depends on valid OAuth authorization.
 - Email notification delivery is managed by Google Calendar.
 - Continuous uptime and dedicated technical support are not guaranteed.
+- Pending Google OAuth verification may result in an unverified-app warning and user limits.
+- Hosting availability depends on available cloud resources and funding.
 - Important calendar changes should be independently verified.
 
 ---
 
 ## Project Status
 
-ChronoPilot is currently under active development and deployment preparation.
+ChronoPilot is deployed and publicly accessible at [chronopilot.duckdns.org](https://chronopilot.duckdns.org/sign-in).
+
+| Milestone | Status |
+|---|---|
+| Application deployment | Live |
+| HTTPS configuration | Configured |
+| Google OAuth branding | Verified and published |
+| Google OAuth sensitive-scope verification | Submitted; under review |
+| Ongoing maintenance | Active |
 
 The application is intended to demonstrate practical full-stack engineering, agentic AI integration, authentication, database management, and real-world API integration.
 
