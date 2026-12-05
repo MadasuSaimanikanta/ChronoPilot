@@ -75,19 +75,19 @@ const sections = [
 
     Google user data is accessed and processed to provide user-facing calendar and scheduling functionality.
 
-    Google user data is not sold to third parties, used for advertising, transferred to data brokers, or used to develop, improve, or train generalized artificial intelligence or machine learning models.
+    Google user data, including raw, aggregated, anonymized, and derived data, is not sold to third parties, used for advertising, transferred to data brokers, or used to create, train, fine-tune, or improve foundational or generalized artificial intelligence or machine learning models.
 
     Relevant Google Calendar information may be transferred to the AI inference provider only as necessary to fulfill user-requested scheduling functionality, subject to applicable Google user data requirements.`,
   },
   {
     title: "7. Artificial Intelligence and Data Processing",
-    content: `ChronoPilot uses AI models through Groq to interpret natural language requests, reason about scheduling operations, and generate responses.
+    content: `ChronoPilot uses GroqCloud as its sole configured AI inference provider to interpret natural language requests, reason about scheduling operations, and generate responses.
 
     Relevant conversation history, calendar information, scheduling preferences, and tool results may be transmitted to Groq when necessary to process your requests.
 
-    ChronoPilot is configured to use Groq inference with Zero Data Retention enabled. This configuration applies to supported inference requests and does not mean that ChronoPilot itself does not store conversation history.
+    ChronoPilot uses Groq inference with organization-wide Zero Data Retention enabled. Batch processing and fine-tuning are disabled in its Groq configuration. Zero Data Retention applies to supported inference requests and does not prevent ChronoPilot itself from storing conversation history and scheduling preferences as described in Sections 9, 12, and 13.
 
-    Google Calendar data is not used by ChronoPilot to train generalized AI models.
+    ChronoPilot processes Google user data for user-requested scheduling functionality only and does not authorize its AI inference provider to use that data for training, fine-tuning, or improving foundational or generalized AI models. ChronoPilot does not transfer Google user data to AI services for such purposes.
 
     AI-generated responses may occasionally be inaccurate or incomplete. Users should verify important meeting details before relying on them.`,
   },
@@ -99,7 +99,7 @@ const sections = [
 
     Google: Provides Google sign-in, Google Calendar functionality, availability information, and Google Meet integration.
 
-    Groq: Provides AI inference and natural language processing.
+    Groq: Provides AI inference and natural language processing for user-requested scheduling functionality, with Zero Data Retention enabled.
 
     Hosting infrastructure: Provides the computing and storage resources necessary to operate the application.
 
@@ -244,6 +244,10 @@ const usefulLinks = [
     label: "Groq Data Handling",
     href: "https://console.groq.com/docs/your-data",
   },
+  {
+    label: "Groq Services Agreement",
+    href: "https://console.groq.com/docs/legal/services-agreement",
+  },
 ];
 
 export default function PrivacyPage() {
@@ -269,7 +273,7 @@ export default function PrivacyPage() {
           </h1>
 
           <p className="mt-3 text-sm text-muted-foreground">
-            Last updated: December 3, 2026
+            Last updated: December 5, 2026
           </p>
 
           {/* Portfolio project introduction */}
